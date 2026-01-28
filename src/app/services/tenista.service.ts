@@ -1,0 +1,104 @@
+import { Injectable } from '@angular/core';
+
+export interface Tenista {
+  id: number;
+  nombre: string;
+  nacionalidad: string;
+  numeroGrandSlams: number;
+  peso: number;
+  altura: number;
+  golpeDominante: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TenistaService {
+  private listaTenista: Tenista[] = [
+    {
+      id: 1,
+      nombre: 'Carlos Alcaraz',
+      nacionalidad: 'Española',
+      numeroGrandSlams: 3,
+      peso: 74,
+      altura: 1.83,
+      golpeDominante: 'Derecha',
+    },
+    {
+      id: 2,
+      nombre: 'Jannik Sinner',
+      nacionalidad: 'Italiana',
+      numeroGrandSlams: 1,
+      peso: 76,
+      altura: 1.88,
+      golpeDominante: 'Derecha',
+    },
+    {
+      id: 3,
+      nombre: 'Dominic Thiem',
+      nacionalidad: 'Austriaca',
+      numeroGrandSlams: 1,
+      peso: 79,
+      altura: 1.85,
+      golpeDominante: 'Derecha',
+    },
+    {
+      id: 4,
+      nombre: 'Alexander Zverev',
+      nacionalidad: 'Alemana',
+      numeroGrandSlams: 0,
+      peso: 90,
+      altura: 1.98,
+      golpeDominante: 'Derecha',
+    },
+    {
+      id: 5,
+      nombre: 'Casper Ruud',
+      nacionalidad: 'Noruega',
+      numeroGrandSlams: 0,
+      peso: 81,
+      altura: 1.83,
+      golpeDominante: 'Derecha',
+    },
+    {
+      id: 6,
+      nombre: 'Ben Shelton',
+      nacionalidad: 'Estadounidense',
+      numeroGrandSlams: 0,
+      peso: 88,
+      altura: 1.93,
+      golpeDominante: 'Izquierda',
+    },
+  ];
+  constructor() { }
+
+  anadirTenista(tenista: Tenista): void {
+    tenista.id = this.listaTenista.length > 0
+      ? Math.max(...this.listaTenista.map(c => c.id)) + 1
+      : 1;
+    this.listaTenista.push(tenista);
+  }
+
+  obtenerTenista(): Tenista[] {
+    return this.listaTenista;
+  }
+
+  actualizarTenista(id: number, tenistaActualizado: Tenista): boolean {
+    const index = this.listaTenista.findIndex(c => c.id === id);
+    if (index !== -1) {
+      tenistaActualizado.id = id;
+      this.listaTenista[index] = tenistaActualizado;
+      return true;
+    }
+    return false;
+  }
+
+  eliminarTenista(id: number): boolean {
+    const index = this.listaTenista.findIndex(c => c.id === id);
+    if (index !== -1) {
+      this.listaTenista.splice(index, 1);
+      return true;
+    }
+    return false;
+  }
+}

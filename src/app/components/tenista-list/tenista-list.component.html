@@ -1,0 +1,43 @@
+<h1>TENISTAS</h1>
+<h2>Lista de Tenistas</h2>
+
+  <ul>
+    <li *ngFor="let tenista of listaTenista">
+      {{ tenista.id }} - {{ tenista.nombre }} - {{ tenista.nacionalidad }} - {{tenista.numeroGrandSlams}} - {{tenista.peso}} - {{tenista.peso}} - {{tenista.golpeDominante}}
+    </li>
+  </ul>
+
+  <hr>
+
+<h2>Añadir tenista</h2>
+  <div>
+    <input [(ngModel)]="nuevoTenista.nombre" placeholder="Nombre" />
+    <input [(ngModel)]="nuevoTenista.nacionalidad" placeholder="Nacionalidad" />
+    <input type="number" [(ngModel)]="nuevoTenista.numeroGrandSlams" placeholder="GrandSlams" />
+    <input type="number" [(ngModel)]="nuevoTenista.peso" placeholder="Peso">
+    <input type="number" [(ngModel)]="nuevoTenista.altura" placeholder="Altura">
+    <input [(ngModel)]="nuevoTenista.golpeDominante" placeholder="Golpe dominante">
+    <button (click)="agregarTenista()">Agregar Tenista</button>
+  </div>
+
+
+<h2>Listar Tenistas</h2>
+<ul>
+  <li *ngFor="let tenista of listaTenista">
+    {{tenista.id}} - {{tenista.nombre}} - {{tenista.nacionalidad}} - {{tenista.numeroGrandSlams}} - {{tenista.peso}} - {{tenista.altura}} - {{tenista.golpeDominante}}
+    <div>
+      <button (click)="eliminarTenista(tenista.id)">Eliminar</button>
+      <button (click)="iniciarEdicion(tenista)">Actualizar</button>
+    </div>
+  </li>
+</ul>
+
+<div *ngIf="tenistaEditado">
+  <h3>Editar Tenista</h3>
+  <input type="number" [(ngModel)]="tenistaEditado.numeroGrandSlams">
+  <button (click)="actualizarTenista()">Actualizar</button>
+  <button (click)="cancelarEdicion()">Cancelar</button>
+</div>
+
+
+
